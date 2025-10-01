@@ -1,0 +1,47 @@
+import * as dotenv from 'dotenv'
+import { apiRouter } from './src/api/api.router'
+import cors from 'cors'
+import express from 'express'
+import helmet from 'helmet';
+import unexpectedErrorMiddleware from './src/middleware/error.global';
+import log from './gaetan.logger';
+
+var cron = require('node-cron');
+
+dotenv.config()
+
+const app = express()
+app.use(cors())
+
+app.use(express.json())
+app.use(helmet())
+app.disable('x-powered-by')
+app.use(apiRouter)
+log(app)
+app.use(unexpectedErrorMiddleware)
+
+export default app
+
+//TEST CRON
+
+import { exportedItemRepository } from './src/core/initialisation'
+import axios from 'axios'
+
+// export const cronFunction = () => {
+
+//     const numberOfWeeksBeforeMail = 5
+
+//     cron.schedule('0 0 23 * * *', async () => {
+//         const books = (await exportedBookRepository.findAll()).filter(book => {
+//             if (!book.date) return false
+//             return new Date(book.date.getTime() + 1000 * 60 * 60 * 24 * 7 * numberOfWeeksBeforeMail) <= new Date()
+//         })
+//         books.forEach((book: BookDTO, i) => {
+//             axios.post('http://141.94.247.187:3000/api/v1/send', {
+//                 code: book.user_id,
+//                 subject: "Livre à rendre",
+//                 message: `Cela fait 5 semaines que vous avez emprunté avec le livre ${book.name}. Veuillez le ramener à un spot le plus vite possible.`
+//             })
+//         })
+//     });
+// }

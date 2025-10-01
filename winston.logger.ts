@@ -1,0 +1,29 @@
+import { createLogger, transports, format } from "winston";
+import * as dotenv from 'dotenv';
+import DailyRotateFile from 'winston-daily-rotate-file';
+
+const fileName: string = process.env.LOGSNAME!;
+
+let logTransports = process.env.PRODUCTION === "true" ?
+    [new DailyRotateFile(
+        {
+            filename: `logs/${fileName}`,
+            datePattern: 'YYYY-MM-DD',
+            zippedArchive: true,
+            maxSize: '20m',
+            maxFiles: '14d',
+            level: 'info'
+        }
+    )]
+    : [new transports.Console()];
+
+export const logger = createLogger({
+    transports: logTransports,
+    format: format.combine(
+        format.colorize(),
+        format.timestamp(),
+        format.printf(({ timestamp, level, message }) => {
+            return `[${timestamp}] ${level}: ${message}`;
+        })
+    ),
+});

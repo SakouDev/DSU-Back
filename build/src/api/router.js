@@ -1,0 +1,28 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.router = void 0;
+const express_1 = require("express");
+const swagger_1 = require("./swagger");
+const user_controller_1 = require("../controller/user.controller");
+const item_controller_1 = require("../controller/item.controller");
+const bookingItem_controller_1 = require("../controller/bookingItem.controller");
+const room_controller_1 = require("../controller/room.controller");
+const bookingRoom_controller_1 = require("../controller/bookingRoom.controller");
+const type_controller_1 = require("../controller/type.controller");
+const association_controller_1 = require("../controller/association.controller");
+const auth_controller_1 = require("../controller/auth.controller");
+const stat_controller_1 = require("../controller/stat.controller");
+exports.router = (0, express_1.Router)();
+exports.router.use('/docs', swagger_1.swaggerRouter);
+exports.router.use('/users', user_controller_1.userController);
+exports.router.use('/items', item_controller_1.itemController);
+exports.router.use('/bookingitems', bookingItem_controller_1.bookingItemController);
+exports.router.use('/rooms', room_controller_1.roomController);
+exports.router.use('/rooms', bookingRoom_controller_1.bookingRoomController);
+exports.router.use('/types', type_controller_1.typeController);
+exports.router.use('/associations', association_controller_1.associationController);
+exports.router.use('/auth', auth_controller_1.authController);
+exports.router.use('/stats', stat_controller_1.statController);
+exports.router.use('*', (req, res) => {
+    return res.status(404).json({ message: 'Ressource not found.' });
+});
